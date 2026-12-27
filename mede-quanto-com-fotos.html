@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mede Quanto?</title>
+<meta name="claude:search" content="Mede Quanto? é um jogo em português de estimar alturas. São cinco perguntas por dia, com pontuação proporcional à precisão. Visual laranja e azul-marinho.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Barlow:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--lar:#FF7900;--mar:#061B3A;--cla:#72C7F5;--fundo:#FF7900;--card:#fff;--txt:#061B3A;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--fundo:#e56d00;--card:#0d2a52;--txt:#fff}}
+:root[data-theme="dark"]{--fundo:#e56d00;--card:#0d2a52;--txt:#fff}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--fundo);color:var(--mar);font:500 19px/1.55 Barlow,system-ui,sans-serif}
+header{background:var(--mar);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:10px 16px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--mar);z-index:2}
+.logo,h1,h2,.nota{font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;line-height:1}
+.logo{font-size:26px}
+nav button{background:none;border:0;color:var(--cla);font:700 15px Barlow,sans-serif;padding:8px;cursor:pointer}
+main{max-width:520px;margin:auto;padding:20px 16px 40px}
+h1{font-size:clamp(56px,17vw,96px);margin:8px 0}
+h2{font-size:34px;margin:0 0 12px}
+.card{background:var(--card);color:var(--txt);border-radius:18px;padding:18px;margin:14px 0}
+.btn{display:block;width:100%;background:var(--mar);color:#fff;border:2px solid var(--cla);border-radius:14px;padding:15px;font:700 19px Barlow,sans-serif;cursor:pointer;margin-top:10px}
+button:focus-visible,input:focus-visible{outline:4px solid var(--cla);outline-offset:2px}
+.foto{width:100%;height:min(60vh,460px);background:var(--cla);border-radius:12px;display:block;object-fit:contain}
+input,textarea{width:100%;font:700 24px Barlow,sans-serif;padding:12px;border:3px solid var(--mar);border-radius:12px;background:#fff;color:var(--mar)}
+textarea{font-size:16px}
+.nota{font-size:clamp(64px,22vw,110px);text-align:center}
+.linha{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:2px solid var(--cla)}
+small{display:block;margin-top:6px}
+</style>
+</head>
+<body>
+<header><span class="logo">MEDE QUANTO?</span><nav><button onclick="inicio()">Início</button><button onclick="estat()">Estatísticas</button></nav></header>
+<main id="app"></main>
+<script>
+const G={B:['Prédios','altura arquitetônica, com pináculo e sem antenas'],T:['Torres','altura total, com antenas'],M:['Monumentos','do chão ao ponto mais alto'],R:['Rodas-gigantes','altura total'],E:['Estátuas','só a estátua, sem o pedestal'],A:['Aviões','do chão ao topo da cauda']};
+let g;const B=[];
+`#B
+Burj Khalifa|828
+Merdeka 118|679
+Torre de Xangai|632|Shanghai Tower
+Torres Abraj Al Bait|601|The Clock Towers
+Ping An Finance Center|599
+Lotte World Tower|555
+One World Trade Center|541
+Guangzhou CTF Finance Centre|530
+Tianjin CTF Finance Centre|530
+CITIC Tower|528|China Zun
+Taipei 101|508
+Shanghai World Financial Center|492
+International Commerce Centre|484
+Central Park Tower|472
+Lakhta Center|462
+Landmark 81|461
+Torres Petronas|452|Petronas Towers
+Changsha IFS|452|Changsha IFS Tower T1
+Zifeng Tower|450
+Willis Tower|442
+KK100|442
+Guangzhou International Finance Center|439
+111 West 57th Street|435
+One Vanderbilt|427
+432 Park Avenue|426
+Marina 101|425
+Trump Tower de Chicago|423|Trump International Hotel and Tower (Chicago)
+Jin Mao Tower|421
+Two International Finance Centre|415|International Finance Centre (Hong Kong)
+Al Hamra Tower|413
+Princess Tower|413
+23 Marina|392
+CITIC Plaza|390
+Shun Hing Square|384
+Empire State Building|381
+Elite Residence|380
+Central Plaza de Hong Kong|374|Central Plaza (Hong Kong)
+Bank of China Tower|367|Bank of China Tower (Hong Kong)
+Bank of America Tower|366
+St. Regis Chicago|363
+Almas Tower|360
+Emirates Office Tower|355|Emirates Towers
+Aon Center de Chicago|346|Aon Center (Chicago)
+875 North Michigan Avenue|344
+Mercury City Tower|339
+Wilshire Grand Center|335
+Salesforce Tower|326
+Q1 Tower|323|Q1 (building)
+Burj Al Arab|321
+Chrysler Building|319
+The New York Times Building|319
+The Shard|310
+U.S. Bank Tower|310|U.S. Bank Tower (Los Angeles)
+Kingdom Centre|302|Kingdom Centre
+Abeno Harukas|300
+Gran Torre Santiago|300|Gran Torre Costanera
+Eureka Tower|297
+Comcast Center|297
+Yokohama Landmark Tower|296
+Al Faisaliyah Center|267
+Transamerica Pyramid|260
+30 Rockefeller Plaza|259
+Commerzbank Tower|259
+Messeturm|257
+MetLife Building|246
+Prefeitura de Tóquio|243|Tokyo Metropolitan Government Building
+Woolworth Building|241
+Universidade Estatal de Moscou|240|Main building of Moscow State University
+Palácio da Cultura de Varsóvia|237|Palace of Culture and Science
+One Canada Square|235
+Torre Montparnasse|210|Tour Montparnasse
+Turning Torso|190
+30 St Mary Axe|180|30 St Mary Axe
+Mirante do Vale|170
+Edifício Altino Arantes|161
+Torre Glòries|144
+Flatiron Building|87
+#T
+Tokyo Skytree|634
+Canton Tower|604
+CN Tower|553
+Torre Ostankino|540|Ostankino Tower
+Oriental Pearl Tower|468
+Torre Milad|435|Milad Tower
+Kuala Lumpur Tower|421
+Torre de TV de Tianjin|415|Tianjin Radio and Television Tower
+Torre de TV de Kiev|385|Kyiv TV Tower
+Torre de TV de Tashkent|375|Tashkent Tower
+Torre de TV de Almaty|372|Almaty Tower
+Torre de TV de Berlim|368|Fernsehturm Berlin
+Torre de TV de Riga|368|Riga Radio and TV Tower
+The Strat|350|The Strat
+Macau Tower|338
+Tokyo Tower|333
+Torre Eiffel|330|Eiffel Tower
+Sky Tower de Auckland|328|Sky Tower (Auckland)
+Torre de TV de Vilnius|327|Vilnius TV Tower
+Torre de TV de Tallinn|314|Tallinn TV Tower
+Sydney Tower|309
+Olympiaturm|291|Olympic Tower (Munich)
+Torre de Collserola|288|Torre de Collserola
+Donauturm|252
+N Seoul Tower|237|N Seoul Tower
+Tower of the Americas|229
+Torre de TV de Brasília|224|Brasília TV Tower
+Torre de TV de Stuttgart|217|Fernsehturm Stuttgart
+Calgary Tower|191
+Euromast|185
+Space Needle|184
+Reunion Tower|171
+Torre de Blackpool|158|Blackpool Tower
+Kobe Port Tower|108
+#M
+Hassan II, minarete da mesquita|210|Hassan II Mosque
+Gateway Arch|192
+San Jacinto Monument|174
+Sagrada Família|173|Sagrada Família
+Torre Juche|170|Juche Tower
+Monumento a Washington|169|Washington Monument
+Mole Antonelliana|168
+Catedral de Ulm|162|Ulm Minster
+Basílica de Yamoussoukro|158|Basilica of Our Lady of Peace
+Catedral de Colônia|157|Cologne Cathedral
+Catedral de Rouen|151|Rouen Cathedral
+Igreja de São Nicolau, Hamburgo|147|St. Nicholas Church, Hamburg
+Catedral de Estrasburgo|142|Strasbourg Cathedral
+Grande Pirâmide de Gizé|139|Great Pyramid of Giza
+Basílica de São Pedro|137|St. Peter's Basilica
+Pirâmide de Quéfren|136|Pyramid of Khafre
+Catedral de Santo Estêvão, Viena|136|St. Stephen's Cathedral, Vienna
+Monas|132|National Monument (Indonesia)
+Catedral de Salisbury|123|Salisbury Cathedral
+Catedral de Antuérpia|123|Cathedral of Our Lady (Antwerp)
+Spire of Dublin|120|Spire of Dublin
+Catedral de Florença|115|Florence Cathedral
+Catedral de São Paulo, Londres|111|St Paul's Cathedral
+Catedral de Milão|109|Milan Cathedral
+La Giralda|104|Giralda
+Campanário de São Marcos|99|St Mark's Campanile
+Big Ben (Elizabeth Tower)|96|Big Ben
+Sather Tower|94
+Lanterna de Gênova|76|Lighthouse of Genoa
+Taj Mahal|73
+Qutb Minar|73
+Obelisco de Buenos Aires|68|Obelisco de Buenos Aires
+Coluna da Vitória, Berlim|67|Berlin Victory Column
+Monumento à Revolução, México|67|Monumento a la Revolución
+Monumento ao Grande Incêndio|62|Monument to the Great Fire of London
+Scott Monument|61
+Torre de Hércules|55|Tower of Hercules
+Coluna de Nelson|52|Nelson's Column
+Arco do Triunfo|50|Arc de Triomphe
+#R
+High Roller|168|High Roller (Ferris wheel)
+Singapore Flyer|165
+London Eye|135
+Roda-gigante de Viena|65|Wiener Riesenrad
+#E
+Estátua da Unidade|182|Statue of Unity
+Buda do Templo da Primavera|128|Spring Temple Buddha
+Laykyun Sekkya|116
+Guanyin de Nanshan|108|Guanyin of Nanshan
+Ushiku Daibutsu|100
+Sendai Daikannon|100
+Grande Buda da Tailândia|92|Great Buddha of Thailand
+A Mãe Pátria Chama|85|The Motherland Calls
+Mãe Pátria de Kiev|62|Mother Ukraine
+Estátua da Liberdade|46|Statue of Liberty
+Estátua de Gengis Khan|40|Genghis Khan Equestrian Statue
+Buda Tian Tan|34|Tian Tan Buddha
+Cristo de la Concordia|34
+Cristo de Vũng Tàu|32|Christ of Vũng Tàu
+Cristo Redentor|30|Christ the Redeemer (statue)
+Cristo Rei de Almada|28|Sanctuary of Christ the King
+Grande Buda de Kamakura|11|Kōtoku-in
+Davi de Michelangelo|5|David (Michelangelo)
+#A
+Airbus A380|24
+C-5 Galaxy|20|Lockheed C-5 Galaxy
+Boeing 747-8|19
+Antonov An-225|18|Antonov An-225 Mriya
+Airbus A350-900|17|Airbus A350
+Concorde|12
+B-52|12|Boeing B-52 Stratofortress`.split('\n').forEach(l=>{if(l[0]==='#'){g=G[l[1]];return}const [nome,h,t]=l.split('|');B.push({nome,h:+h,t:t||nome,cat:g[0],det:g[1]})});
+let Q=[];
+function ordem(seed){let x=0;for(const c of seed)x=(x*31+c.charCodeAt(0))>>>0;const a=[...B];for(let n=a.length-1;n>0;n--){x=(x*1664525+1013904223)>>>0;const k=Math.floor(x/4294967296*(n+1));[a[n],a[k]]=[a[k],a[n]]}return a}
+async function buscar(q){
+ try{const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail%7Cname&pithumbsize=900&titles='+encodeURIComponent(q.t));
+ const p=Object.values((await r.json()).query.pages)[0];
+ return {...q,url:p.thumbnail&&p.thumbnail.source,file:p.pageimage,ok:true}}catch(e){return {...q,ok:false}}
+}
+async function sortear(seed){const out=[];for(const q of ordem(seed)){const f=await buscar(q);if(!f.ok||f.url)out.push(f);if(out.length===5)break}return out}
+const app=document.getElementById('app');
+const hoje=()=>new Date().toLocaleDateString('sv');
+const fmt=n=>n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
+const num=n=>n.toLocaleString('pt-BR');
+let hist=[];try{hist=JSON.parse(localStorage.getItem('mq-hist'))||[]}catch(e){}
+let r=[],i=0,treino=false;
+const media=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const feito=()=>hist.find(x=>x.d===hoje());
+const foto=q=>q.url?`<img class="foto" src="${q.url}" alt="Foto: ${q.nome}">`:'<div class="card">A foto não carregou. Ela só aparece com o site aberto fora do Claude e com internet.</div>';
+function inicio(){
+ const f=feito();
+ app.innerHTML=`<h1>Você tem noção de altura?</h1><div class="card">Olhe a foto, pense no tamanho real e digite a altura em metros.</div>
+ <button class="btn" onclick="jogar(${!!f})">${f?'Jogar de novo':'Jogar agora'}</button>
+ ${f?`<button class="btn" onclick="fim(feito().p)">Ver resultado de hoje</button>`:''}
+ <div class="card"><h2>Como jogar</h2><ol><li>Veja a foto.</li><li>Digite a altura em metros inteiros.</li><li>Confirme. Você tem uma tentativa.</li></ol>São 5 perguntas por dia. Quanto mais perto, maior a pontuação (até 100%).</div>
+ <div class="card"><h2>Ranking</h2>Diário, semanal e entre amigos: em breve.</div>`;
+}
+async function jogar(t){
+ treino=t;r=[];
+ app.innerHTML='<div class="card">Carregando as fotos…</div>';
+ Q=await sortear(t?String(Math.random()):hoje());
+ if(!t){try{const s=JSON.parse(localStorage.getItem('mq-parcial'));if(s&&s.d===hoje()&&s.p.length<5)r=s.p}catch(e){}}
+ i=r.length;pergunta();
+}
+function pergunta(){
+ const q=Q[i];
+ app.innerHTML=`<h2>Rodada ${i+1} de 5</h2><div class="card">${foto(q)}
+ <p><b>Qual é a altura: ${q.nome}?</b><small>${q.cat}. Considere ${q.det}.</small></p>
+ <label for="e">Sua estimativa em metros</label><input id="e" inputmode="numeric" autocomplete="off">
+ <p id="msg" role="alert"></p><button class="btn" id="ok">Confirmar</button></div>`;
+ const e=document.getElementById('e');
+ document.getElementById('ok').onclick=responder;
+ e.onkeydown=ev=>{if(ev.key==='Enter')responder()};
+}
+function responder(){
+ let t=document.getElementById('e').value.trim();
+ const v=Number(t);
+ if(!/^\d+$/.test(t)){document.getElementById('msg').textContent='Digite só números inteiros, sem vírgula nem ponto. Exemplo: 25.';return}
+ const q=Q[i],p=Math.max(0,100*(1-Math.abs(v-q.h)/q.h));
+ r.push(p);
+ if(!treino){try{localStorage.setItem('mq-parcial',JSON.stringify({d:hoje(),p:r}))}catch(e){}}
+  if(r.length===5){hist.push({d:hoje(),p:r});try{localStorage.setItem('mq-hist',JSON.stringify(hist))}catch(e){}}
+ app.innerHTML=`<h2>Rodada ${i+1} de 5</h2><div class="card">${foto(q)}<div class="nota">${fmt(p)}</div>
+ <p>Medida verdadeira: <b>${num(q.h)} m</b><br>Sua estimativa: ${num(v)} m<small><a style="color:inherit" target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/File:${encodeURIComponent(q.file)}">Foto: Wikipédia (autor e licença)</a></small></p>
+ <button class="btn" id="prox">${i<4?'Próxima pergunta':'Ver resultado'}</button></div>`;
+ document.getElementById('prox').onclick=()=>{
+  if(++i<5)return pergunta();
+  fim(r);
+ };
+}
+function fim(p){
+ const m=media(p),melhor=Math.max(m,...hist.map(x=>media(x.p)));
+ app.innerHTML=`<h2>${p===r&&treino?'Partida concluída!':'Desafio concluído!'}</h2><div class="card">
+ <div class="nota">${fmt(m)}</div>${p.map((x,n)=>`<div class="linha"><span>Pergunta ${n+1}</span><b>${fmt(x)}</b></div>`).join('')}
+ <p>Melhor pontuação pessoal: <b>${fmt(melhor)}</b></p>
+ <button class="btn" id="comp">Compartilhar resultado</button><button class="btn" onclick="jogar(true)">Jogar de novo</button><div id="out"></div></div>`;
+ document.getElementById('comp').onclick=async()=>{
+  const txt=`MEDE QUANTO? Fiz ${fmt(m)}. Qual será sua pontuação?`;
+  const out=document.getElementById('out');
+  try{await navigator.clipboard.writeText(txt);out.textContent='Resultado copiado.'}
+  catch(e){out.innerHTML='<p>Selecione e copie o texto:</p><textarea rows="3" readonly></textarea>';out.lastChild.value=txt;out.lastChild.select()}
+ };
+}
+function estat(){
+ const m=hist.map(x=>media(x.p));
+ const l=(a,b)=>`<div class="linha"><span>${a}</span><b>${b}</b></div>`;
+ app.innerHTML=`<h2>Minhas estatísticas</h2><div class="card">${m.length?
+ l('Melhor pontuação',fmt(Math.max(...m)))+l('Média geral',fmt(media(m)))+l('Partidas concluídas',m.length)+l('Respostas com 100%',hist.flatMap(x=>x.p).filter(x=>x===100).length)+'<h2 style="margin-top:20px">Histórico</h2>'+hist.slice(-14).reverse().map(x=>l(x.d.split('-').reverse().join('/'),fmt(media(x.p)))).join('')
+ :'Jogue o desafio de hoje para ver sua evolução aqui.'}</div>`;
+}
+inicio();
+</script>
+</body>
+</html>
